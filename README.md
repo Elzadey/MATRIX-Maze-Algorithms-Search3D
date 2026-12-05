@@ -1,156 +1,134 @@
-
-
-Uploading video.mp4…
-
-
-
-Uploading video.mp4…
-
 # MATRIX
 
 ### Maze Algorithms Testing, Racing & Interactive eXploration
 
-An interactive 3D maze simulation and algorithm benchmarking platform built with Python and Panda3D.
+An interactive 3D maze simulation platform built with Python and Panda3D.
 
-MATRIX brings intelligent search algorithms into a dynamic 3D environment, allowing users to explore mazes, visualize search processes, race algorithms, and compare their performance.
-
----
-
-## 🎬 Project Demo
-
-\<!-- Upload VIDEO.mp4 to GitHub and replace VIDEO_URL with the generated attachment URL -->
-
-https\://VIDEO_URL
+MATRIX brings search algorithms into a dynamic 3D environment where users can explore mazes, visualize algorithm behavior, race different search strategies, and compare their performance.
 
 ---
 
-##  Project Preview
+## Project Demo
 
 
 
----
+Uploading video.mp4…
 
-##  Key Features
 
-- **3D Maze Simulation:** Interactive maze environments powered by Panda3D.
-- **Search Algorithms:** Visual exploration using A\*, BFS, DFS, Greedy Best-First Search, and Uniform Cost Search.
-- **Algorithm Racing:** Run and compare multiple search algorithms.
-- **Performance Benchmarking:** Evaluate algorithms using performance metrics.
-- **Interactive Dashboard:** Visualize and compare algorithm results.
-- **Custom Maze Editor:** Create and customize maze environments.
-- **Multiple Levels:** Explore different maze configurations and challenges.
-- **Dynamic Environment:** Fire effects, terrain, obstacles, and interactive visual effects.
-- **Interactive UI:** Integrated menus, settings, controls, and HUD.
-- **Victory & Game States:** Interactive completion and end screens.
+VIDEO_ASSET_URL_HERE
 
 ---
 
-##  Search Algorithms
+## Project Preview
 
-MATRIX provides an interactive environment for exploring and comparing different search strategies:
-
-| Algorithm | Description                 |
-| --------- | --------------------------- |
-| A\*       | Heuristic-based pathfinding |
-| BFS       | Breadth-First Search        |
-| DFS       | Depth-First Search          |
-| Greedy    | Greedy Best-First Search    |
-| UCS       | Uniform Cost Search         |
+\<p align="center">   \<img src="images/start.png" alt="MATRIX Main Interface" width="85%"> \</p>
 
 ---
 
-##  Algorithm Comparison
+## Key Features
 
-The racing and benchmarking system allows users to observe algorithm behavior and compare their performance through visual metrics and dashboards.
-
-
+- Interactive 3D Maze Simulation.
+- Multiple Search Algorithms.
+- Real-time Algorithm Visualization.
+- Algorithm Racing and Comparison.
+- Performance Dashboard.
+- Custom Maze Creation.
+- Multiple Maze Levels.
+- Interactive User Interface.
 
 ---
 
-##  Screenshots
+## Search Algorithms
 
-### Search Algorithms
+### A\* Search
 
-| A\* | BFS |
-| --- | --- |
-|     |     |
+\<p align="center">
+&#x20; \<img src="images/Astar.png" alt="A\* Search Visualization" width="85%">
+\</p>
 
-| DFS | Greedy |
-| --- | ------ |
-|     |        |
+### Breadth-First Search (BFS)
 
-| UCS |   |
-| --- | - |
-|     |   |
+\<p align="center">
+&#x20; \<img src="images/BFS.png" alt="BFS Visualization" width="85%">
+\</p>
 
-### Custom Maze & Levels
+### Depth-First Search (DFS)
 
+\<p align="center">
+&#x20; \<img src="images/DFS.png" alt="DFS Visualization" width="85%">
+\</p>
 
+### Greedy Best-First Search
 
+\<p align="center">
+&#x20; \<img src="images/Greedy.png" alt="Greedy Search Visualization" width="85%">
+\</p>
 
+### Uniform Cost Search (UCS)
+
+\<p align="center">
+&#x20; \<img src="images/UCS.png" alt="UCS Visualization" width="85%">
+\</p>
+
+---
+
+## Maze Environment
+
+### Custom Maze
+
+\<p align="center">
+&#x20; \<img src="images/custom%20mase.png" alt="Custom Maze" width="85%">
+\</p>
+
+### Available Levels
+
+\<p align="center">
+&#x20; \<img src="images/levels.png" alt="Maze Levels" width="85%">
+\</p>
+
+---
+
+## Algorithm Racing & Performance
 
 ### Algorithm Racing
 
+\<p align="center">
+&#x20; \<img src="images/rase.png" alt="Algorithm Racing" width="85%">
+\</p>
 
+### Performance Dashboard
+
+\<p align="center">
+&#x20; \<img src="images/dashbord.png" alt="Performance Dashboard" width="85%">
+\</p>
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Panda3D
 - Search Algorithms
 - 3D Visualization
-- Performance Benchmarking
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 MATRIX/
-│
-├── maze_search_panda3d.py
-│
 ├── compare/
-│   ├── race.py
-│   ├── metrics.py
-│   ├── dashboard.py
-│   └── colors.py
-│
-├── fire2/
-│   ├── terrain.py
-│   ├── scenery.py
-│   ├── ambush.py
-│   ├── path_fx.py
-│   ├── search_fx.py
-│   ├── levels.py
-│   └── settings.py
-│
-├── ui/
-│   ├── editor.py
-│   ├── hud.py
-│   ├── menus.py
-│   ├── controls.py
-│   ├── layout.py
-│   └── settings_screen.py
-│
 ├── extras/
-│   ├── victory.py
-│   ├── winner.py
-│   └── girl.py
-│
+├── fire2/
 ├── images/
-│
-├── README.md
-└── CHANGES.txt
+├── ui/
+├── maze_search_panda3d.py
+├── CHANGES.txt
+└── README.md
 ```
 
 ---
 
-##  Project Goal
+## Project Goal
 
-MATRIX aims to make search algorithms more understandable through interactive 3D visualization, real-time exploration, algorithm racing, and performance evaluation.
-
-Instead of simply executing algorithms, MATRIX provides an engaging environment where their behavior and differences can be observed and analyzed.
-
+MATRIX aims to make search algorithms easier to understand through interactive 3D visualization, real-time exploration, algorithm racing, and performance comparison.
