@@ -1,0 +1,305 @@
+Changes on top of Amira's game
+  fire2/ (folder, the former levels_and_visuals): levels, terrain, look, path effect, fire.
+  Amira's search algorithms are untouched. Small hooks were added to the game file
+  (marked in the code): make_maze() picks the fire, plan_from() runs an algorithm from any
+  cell, the walk loop checks for fire, the "fire" phase replans, run_all() simulates fire.
+
+Fire on level 3 (this version)
+  fire2/ambush.py (new)  hidden fire places per maze, lighting up near the agent, replanning
+                         from the current cell, the fire going out after 8 agent steps,
+                         and the run-all simulation. Settings at the top: IGNITE_DIST = 2,
+                         BURN_STEPS = 8, MAX_AMBUSH = 2, EXTRA_FIRE = 2.
+  fire2/scenery.py       animated fire: glowing ball of fire + rising, flickering flames.
+  fire2/terrain.py       the old "fire in place before the run" is not used on level 3 any more.
+  fire2/settings.py      LEVEL_HARD has ambush=True; fire colors and flame color ramp.
+  fire2/state.py         shared fire data (places, burning, timers).
+  fire2/levels.py        legend and menu text.
+  maze_search_panda3d.py hooks listed above; one extra step: a maze with a single possible road
+                         (no room for fire without cutting the goal) is replaced by a new maze.
+Rules kept: fire is a blocked tile, level 3 only, same fire places for all five algorithms on the
+same maze, only a new maze (N) changes them, goal always reachable.
+Feature I - comparison dashboard + race mode (this version, member 3)
+  compare/ (new folder)    everything for feature I. Amira's algorithms and the fire2
+                           folder are untouched; the hooks in the game file are marked
+                           "compare/".
+  compare/colors.py        one color per algorithm, shared by the race and the dashboard:
+                           BFS sky blue, DFS pink, UCS orange, Greedy green, A* violet.
+  compare/dashboard.py     I.A: the comparison dashboard (key D): four bar charts next to
+                           the results table - execution time, explored nodes, path length,
+                           path cost - one bar per algorithm in its color, the best
+                           (lowest) value of each chart in lime. Opens by itself when all
+                           five results are in.
+  compare/race.py          I.B: A = race all, Amira's race-mode way: five mazes side by
+                           side, one per algorithm, all running at the same time on the
+                           SAME maze. Each algorithm has its own character and its explored
+                           tiles, glowing path and pulsing lights in its color. Level 3:
+                           each racer meets the maze's hidden fire places on its own -
+                           fire lights near it, it stops and replans from the cell it
+                           stands on (same rules as the single run: 2 cells, 8 steps),
+                           and its burning tiles are blocked only while ITS new path is
+                           planned. When all five finish, the results table and the
+                           dashboard open. While racing, the legend describes the race
+                           (racer + path colors); the normal legend comes back after.
+                           A race fire is removed for good when it goes out (nodes freed,
+                           not just stopped), and no race flames survive into the next run.
+  maze_search_panda3d.py   marked hooks only: A now starts the race, D toggles the
+                           dashboard, the race runs and frames itself in update(), and
+                           starting anything else (1-5, N, L) ends the race cleanly.
+                           Keys 1-5 (single algorithm incl. level-3 fire) are unchanged.
+Rules kept: same maze and same fire places for all five algorithms, fire only on level 3,
+goal always reachable, single-run fire and replanning work exactly as before.
+
+extras/ (new folder) - character, victory effect, winner banner + optimality
+  extras/girl.py     the old boxy hero is replaced by a cute 3D girl (dress, pigtails, bow, big eyes).
+                     Also used for the five racers: her dress has the algorithm's color.
+  extras/victory.py  when she reaches the goal: 150-250 confetti pieces (gone after 2 s), win jingle
+                     (victory.wav is made automatically, M mutes it), "GOAL REACHED!" banner with
+                     algorithm | cost | steps, quick camera zoom on the goal (helicopter view),
+                     she jumps with her arms up. In the race every finisher throws confetti.
+  extras/winner.py   winner banner + optimality. Winner = lowest cost first, then fewest nodes.
+                     Optimality % = best cost / the algorithm's cost * 100 (optimal = 100%).
+                     The results table has a new "Optimality" column: winner row green with #1,
+                     other optimal algorithms green, non-optimal ones red with their %.
+                     The banner opens after the race (A) or when all five single runs are done;
+                     W shows / hides it.
+
+Race mode changed (feature B): five DIFFERENT mazes
+  compare/race.py   A now generates 5 different mazes (one per algorithm) and shows them side by side.
+                    Every racer has its own grid / costs / terrain / fire places (level 3: its own
+                    hidden fire). Planning swaps the racer's maze in place (use_maze), so Amira's
+                    algorithms stay untouched. The single-run maze is hidden during the race and
+                    comes back when the race ends.
+  maze_search_panda3d.py  one hook: self.make_maze_fn = make_maze.
+Note: the mazes differ, so cost / nodes / optimality % compare luck of the maze as well as the algorithm.
+
+Results table: new column "Data structure"
+  compare/colors.py STRUCTURE = BFS Queue (FIFO), DFS Stack (LIFO), UCS/Greedy/A* Priority Queue (g / h / g+h).
+  maze_search_panda3d.py  show_table() shows it as the last column.
+
+Dashboard moved down: it sits below the results table (lower right) so the Data structure column stays visible.
+  compare/dashboard.py  frame position z 0.80 -> 0.25
+
+Feature E - nicer search look (fire2/search_fx.py, new)
+  1. The cell the algorithm checks RIGHT NOW is a bright, pulsing marker ("head").
+  2. Newly explored cells glow: bright and a little bigger first, then they settle into their color.
+  3. The final path is one continuous glowing line (fire2/path_fx.py, race: compare/race.py).
+  4. The girl walks along that line.
+  5. Mud floors have dark bumps / puddles and light clods (scenery.py + race), so mud is
+     recognised by its look, not only by the number 5.
+  Works in single runs (keys 1-5) and in the race (A), in the race with each algorithm's color.
+
+Feature F - User Interface (ui/menus.py, new)
+  Main menu on start: Play | Custom Maze | How to Play | Settings | Exit (clickable).
+  Play        -> level select with buttons (keys 1-3 still work there).
+  Custom Maze -> 17x17 editor: paint Wall / Road / Grass / Mud / Water with the mouse (hold the
+                 left button), Clear, Random maze, PLAY. It checks that the exit can be reached.
+                 (In the race, a custom maze is used for all five racers.)
+  How to Play -> keys, colors, terrain, data structures.
+  Settings    -> sound on/off, search speed (slow / normal / fast), start camera.
+  Esc goes back one screen (game -> main menu); in the main menu it quits.
+  Hooks: fire2/levels.py (screens moved to ui/), fire2/state.py (custom, speed),
+         maze_search_panda3d.py (make_maze loads a custom maze, Esc, effects).
+
+Mini map + Search Visualization Speed slider (ui/hud.py, new)
+  Mini map (top-right, I key on/off, also in Settings): the whole maze even in Third Person view:
+    walls, terrain, explored cells (light blue), final path (orange), start (green), exit (gold),
+    you (pink dot). Hidden in the race (five mazes are on screen).
+  Slider (bottom-right + Settings): "Search Visualization Speed", 5..200 explored cells per second,
+    default 70 (the old fixed REVEAL_RATE). Left = slow, right = fast. Used by single runs and the race.
+  Hooks: fire2/state.py (reveal), fire2/levels.py (build_hud, hud_show), ui/menus.py (hud_hide),
+         maze_search_panda3d.py (update_hud, I key), compare/race.py (state.reveal).
+
+Slider now also slows / speeds the character and the final-path drawing (fire2/state.py pace()).
+The speed slider panel hides while the comparison dashboard is open (no overlap).
+
+Part 4 - Main menu (ui/main_menu.py, new)
+  The main menu now has its own UI module, built only from ui/theme.py and ui/components.py
+  (panel, label, button). Title "MAZE SEARCH 3D", algorithm line, tagline, five buttons:
+  Play | Custom Maze | How to Play | Settings | Exit, on a centered card with accent bands.
+  Navigation interface: MENU_ENTRIES (label, destination, style) + navigate(dest).
+    Play -> "levels", Custom Maze -> "custom", How to Play -> "howto", Settings -> "settings"
+    (existing screens, via show_screen), Exit -> QUIT (closes the program).
+    A destination that is not registered shows "This screen is not available yet." and does nothing else.
+  ui/menus.py: the old inline main screen was removed; MenuMixin now inherits MainMenuMixin;
+    show_screen("main") clears the menu's notice line.
+  Unchanged: search algorithms, maze logic, fire2/, compare/, extras/, maze_search_panda3d.py.
+
+Part 5 - Main visualization screen layout (this version)
+  ui/layout.py (new)     the whole game screen, built only from ui/theme.py and ui/components.py
+                         (Part 3/4): panel(), label(), button(), Slider(). Seven areas:
+                         header, left control panel, 3D maze viewport, right information panel,
+                         mini map, search legend, bottom status bar.
+                         LayoutMixin: build_layout(), layout_show() / layout_hide(),
+                         update_layout() (called from the game's update(), reads the state and
+                         updates the texts only when something changed).
+                         Sizes are aspect2d units (2.0 = window height); the panels are re-anchored
+                         to the window edges whenever the aspect ratio changes, so nothing shrinks
+                         the maze more than it has to. During a race the two panels hide and a
+                         compact race legend (one colour per algorithm) takes the top.
+  maze_search_panda3d.py  hooks only: LayoutMixin in the class, build_layout() after the winner
+                          banner is built, update_layout() in update(), the key hints line kept as
+                          self.hint so the bottom bar can take it over, and the results table now
+                          parented to the layout's table_root (inside the maze area).
+  ui/menus.py             show_screen() hides the frame (a menu screen has its own backdrop),
+                          cm_play() shows it.  fire2/levels.py: choose_level() shows it.
+  ui/hud.py               unchanged. The old bottom-right speed panel is replaced by the Part 3
+                          Slider in the right panel; the mini map is moved into the right panel.
+                          The old fire2 legend (bottom-left) is not shown any more: the left panel
+                          carries the legend.
+  Unchanged: search algorithms, maze logic, fire2/, compare/, extras/, the 3D rendering and the
+             keys (1-5, A, D, W, R, N, L, H/T/F, M, I, Esc).
+
+PART 6 - MAIN VISUALIZATION CONTROLS
+  ui/controls.py (new)    ControlsMixin: Run, Pause, Resume, Step, Reset, Replay, Camera buttons in the
+                          bottom bar. Keys: Space run/pause/resume, S step, X reset, R replay.
+                          check_maze() refuses to run on a missing / blocked / unsolvable maze.
+  maze_search_panda3d.py  update(): a paused run stands still, Step lets exactly one unit through
+                          (one explored node, one path piece or one walked cell). start_algo() checks the
+                          maze first and remembers the algorithm; replay() calls the Replay control.
+                          The algorithms (ALGOS) are not changed or copied.
+  ui/layout.py            bottom bar taller (control row), algorithm rows are clickable (select),
+                          status shows "Paused", mini map a little smaller, key hints updated.
+  ui/hud.py               mini map skips drawing when no maze is loaded.
+
+PART 7 - CUSTOM MAZE EDITOR
+  ui/editor.py (new)      EditorMixin: the editor screen. Tools: Wall / Road / Grass / Mud / Water brushes,
+                          Set Start, Set Goal, Eraser, Clear Maze, Random Maze, Validate Maze,
+                          Build / Play Maze, Back. Replaces the Part 4 editor that lived in ui/menus.py.
+  fire2/settings.py       DEFAULT_START / DEFAULT_GOAL and set_endpoints(): moves START / GOAL in every module.
+  fire2/state.py          custom_ends = (start, goal) of the custom maze.
+  maze_search_panda3d.py  make_maze(): a custom maze also sets its start / goal, a normal level puts them back
+                          in the corners. new_maze(): moves the exit chest and the mini map exit marker.
+  ui/hud.py               the mini map exit marker can move (place_minimap_goal()).
+  ui/menus.py             old editor code removed, uses EditorMixin.
+  Same maze data (state.grid / cost / terrain), same terrain costs (TERRAIN_COST), same algorithms
+  (validation runs the game's UCS). No second maze system.
+
+PART 7 FIX - THE WHOLE MAZE VISIBLE, AND FEWER BUTTONS (same version, after Part 7)
+  ui/layout.py            The 3D maze is drawn behind the 2D frame, and the old field of view pushed its
+                          bottom rows under the bottom bar. _fit_lens() now widens the helicopter view just
+                          enough that the whole maze sits between the header, the bottom bar and the two
+                          side panels; it is re-fitted when the window size changes. Third person and free
+                          roam look at the maze from inside it and keep the game's own field of view.
+                          The bottom bar is shorter (0.28 -> 0.24), so the maze gets that space.
+                          The small "View: Helicopter" caption at the bottom right of the maze area is gone
+                          (the same text is in the right panel and on the camera button).
+  ui/controls.py          One button per thing, nothing twice:
+                            - Resume removed: the Pause button itself says "Resume" while a run is paused
+                            - Replay removed: Run on a finished run runs the same algorithm again
+                            - the three camera buttons became one "View: ..." button that cycles
+                              Helicopter -> Third Person -> Free Roam (H / T / F still work)
+                          Keys unchanged: Space, S, X, R.
+  ui/editor.py            Eraser removed: it did exactly what the Road brush does (a cell back to plain
+                          road). The line under the grid says so. Set Start / Set Goal stay.
+  Unchanged: the search algorithms, the maze data, the terrain costs, the fire, the race, the dashboard
+             and the custom maze format.
+
+PART 8 - COMPARISON DASHBOARD (D), NUMBERS FROM THE REAL RUNS
+  compare/metrics.py (new)  All the maths of the comparison lives here and nowhere else: Metric (cost, steps,
+                            explored nodes, time), the best value of every column, ranks, optimality % = best cost
+                            / own cost, the winner, the % text, and the order of the rows (winner first, then
+                            cheaper, then fewer nodes). Comparison also writes the words the panel shows (the
+                            source line, the notes, the winner line). The UI only displays them.
+  compare/dashboard.py      Presentation only: the panel with a table (Cost / Steps / Nodes / Time / Optimality /
+                            Structure) and four bar charts (execution time, explored nodes, path length, path
+                            cost), then the notes and the winner line. The best value of every column and chart is
+                            lime. The panel is sized and placed by ui/layout.py (dash_size); while it is open it
+                            covers the old small table and the 3D scene and race strip step aside, so nothing
+                            shows through it.
+  extras/winner.py          the winner banner takes optimality / pick_winner / fmt_pct from compare/metrics.py
+                            instead of calculating them itself (one place does the maths).
+  maze_search_panda3d.py    a finished single run sets results_source = "single"; the old table is hidden while
+                            the dashboard is open.
+  compare/race.py           a race sets results_source = "race" and, when all five finish, opens the dashboard on
+                            the race numbers. In a race every algorithm runs its OWN maze, so there the column is
+                            called "Cost vs best" and a note says the costs are not directly comparable; the
+                            "optimal solution" winner card is not shown in a race (the panel has the winner line).
+  Nothing in the search algorithms was touched: the dashboard reads the results the game already collects
+  (path cost, path steps, explored nodes, milliseconds of the planning itself).
+
+PART 9 - HOW TO PLAY, FOUR TABS
+  ui/howto.py (new)         HowToMixin: four tabs (Search Algorithms / Data Structures / Maze Elements / Controls)
+                            in one card that grows with the text, with the legend and algorithm colours. Every line
+                            comes from the real code: BFS = queue, DFS = stack, UCS / Greedy / A* = priority queue
+                            with g / h / g+h, road 1 / grass 2 / mud 5, water blocked, level 3 fire (lights up
+                            within 2 cells, goes out after 8 of the racer's steps), Space / S / X / R, the View
+                            button, 5-200 cells per second.
+  ui/menus.py               the old one-page HOW_TO_PLAY list and build_howto_screen are gone; the screen calls
+                            build_howto() and redraws the open tab when you come back to it.
+
+PART 10 - SETTINGS SCREEN (five settings, saved in settings.json)
+  ui/prefs.py (new)         Load / save of settings.json next to the game file. Safe defaults: a missing, broken
+                            or out-of-range value falls back to its default; saving never crashes (read-only
+                            folder -> the screen says "Not saved", the change still works for this session).
+  ui/settings_screen.py (new)  SettingsMixin: the screen, built from ui/components.py (panel, label, Toggle,
+                            dropdown, Slider, button). Sound effects, Mini map, Key hints, Start camera, Search
+                            speed, plus Back and Restore defaults. Every change applies at once and is saved.
+  ui/menus.py               old settings code removed; M key goes through the same code; screen refreshes on open.
+  ui/hud.py                 the I key (mini map) now also updates the screen and the file.
+  ui/layout.py              the right-panel speed slider and the Settings slider follow each other.
+  maze_search_panda3d.py    apply_prefs() runs once after the UI is built (saved values become live).
+  Persistent (settings.json): sound, search speed, start camera, mini map, key hints.
+  Session only: everything else (level, custom maze, results, dashboard, camera during a run).
+  Search algorithms and maze logic were not touched.
+
+PART 11 - FINAL VISUAL POLISH (no new features)
+  ui/components.py          button(tip=...) tooltips on hover (attach_tip), fade_in() screen transition, a
+                            tidier dropdown (small accent marker inside the box, right size).
+  ui/menus.py               menu buttons use the shared hover / pressed colours from ui/theme.py; each screen
+                            fades in (0.12 s) instead of a hard cut.
+  ui/controls.py            tooltips on Run / Pause / Step / Reset / View.
+  ui/layout.py              tooltips on the header buttons (Menu, Levels, How to Play, Settings).
+  ui/settings_screen.py     tooltips on Back / Restore defaults; slider thumb and track match the panel slider.
+  Not changed: algorithms, maze, dashboard, How to Play, camera fit (the 3D maze stays central).
+
+
+Part 12 - edits after Part 11 (Aya's list)
+  * Free roam: the camera now starts with the whole maze in view (the bottom rows were under the bottom bar).
+    The "3D MAZE VIEW" caption over the maze is gone.
+  * Race mode: a clear purple "Race All" button in the bottom bar (A still works). Next to it
+    "Hide/Show Results" (O key) and "Dashboard" (D key).
+  * Fire (level 3): only ONE fire burns at a time now (it lights, goes out, and later another one lights
+    in another place), in the single run, in "run all" and in every racer of the race.
+  * Race: the flames were hidden (only a dark square showed). Flames are drawn again, bigger, and the
+    burning tile is an ember colour instead of almost black.
+  * Goal reached: new result card in the interface style (check badge, algorithm / path cost / path steps
+    tiles, Continue button, closes by itself after 5 seconds).
+  * Search Results: redesigned card (colour chips, ranked rows, best row highlighted, optimality in green /
+    red, close x). It can be hidden and shown again (x on the card, O key, bar button). Hidden = stays
+    hidden until shown again in this session.
+  * Choose a level: new screen, three cards (1 Easy / 2 Medium / 3 Hard) with difficulty squares.
+    The extra text "(simple maze)", "(terrain types)" ... is removed, also from the left panel.
+  * Fixed a crash risk: the cost of a cell that was walked and then caught fire is read from its saved value.
+
+Part 13 - edits after Part 12
+  * Free roam now looks clearly different from Helicopter: a low diagonal view from behind the start corner,
+    wide lens (Helicopter = high view from above). Controls are the same (arrows, E/Q, right mouse).
+  * Left panel tidied: every row is centred on its colour stripe, algorithm names use their own colour
+    (same as the stripe, the race and the charts), difficulty rows use green / yellow / red like the level cards.
+  * New Maze button in the bottom bar (N key too): a new random maze of the same level while you play.
+
+Part 14 - main menu
+  * The thin blue line at the top and violet line at the bottom of the main menu are removed.
+    Other screens are unchanged.
+
+Part 15 - terrain textures, water cost, legend
+  * Water now has a cost of 3 (between grass 2 and mud 5) and is walkable: it no longer blocks. Only walls and
+    fire block. Search, costs, walking and the custom maze editor all use the new value.
+  * Grass, water and mud tiles have textures (blades, waves, mud patches). The cost numbers on the tiles are gone.
+  * Left panel legend redesigned: colour swatches for the search states, and a "Terrain cost" list
+    (Road 1, Grass 2, Water 3, Mud 5, Fire blocked on Hard). Race legend and How to Play text updated.
+
+Part 16 - fair race
+  * Race All now runs all five algorithms on the SAME maze (identical walls, terrain, start / exit and, on Hard,
+    the same fire places). Before, each board had its own random maze, which was not a fair comparison.
+  * The race caption, status line, legend, How to Play, README and dashboard wording were updated;
+    the dashboard column is "Optimality" again in a race (costs are comparable now).
+  * Race fire (Hard): one shared fire schedule for the whole race. The same cells light up at the same moments
+    on all five boards (on the shared race clock) and go out together after 9 seconds, one fire at a time.
+    A racer whose road is blocked stops and plans a new path, as before. Single runs (keys 1-5) still light
+    the fire when the girl gets near, as before.
+
+Part 17 - fire rerouting
+  * The girl no longer stops as soon as a fire appears somewhere on her path. She keeps walking and only
+    stops and plans a new path when the NEXT cell of her path is burning (single runs and Race All).
+    A fire that goes out before she reaches it no longer causes any replan. Texts updated.
