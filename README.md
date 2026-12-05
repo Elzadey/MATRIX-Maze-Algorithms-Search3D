@@ -15,13 +15,12 @@ MATRIX brings search algorithms into a dynamic 3D environment where users can ex
 Uploading video.mp4…
 
 
-VIDEO_ASSET_URL_HERE
-
 ---
+
 
 ## Project Preview
 
-\<p align="center">   \<img src="images/start.png" alt="MATRIX Main Interface" width="85%"> \</p>
+![MATRIX Main Interface](./images/start.png)
 
 ---
 
@@ -40,67 +39,40 @@ VIDEO_ASSET_URL_HERE
 
 ## Search Algorithms
 
-### A\* Search
-
-\<p align="center">
-&#x20; \<img src="images/Astar.png" alt="A\* Search Visualization" width="85%">
-\</p>
+### A* Search
+![A* Search](./images/Astar.png)
 
 ### Breadth-First Search (BFS)
-
-\<p align="center">
-&#x20; \<img src="images/BFS.png" alt="BFS Visualization" width="85%">
-\</p>
+![BFS](./images/BFS.png)
 
 ### Depth-First Search (DFS)
-
-\<p align="center">
-&#x20; \<img src="images/DFS.png" alt="DFS Visualization" width="85%">
-\</p>
+![DFS](./images/DFS.png)
 
 ### Greedy Best-First Search
-
-\<p align="center">
-&#x20; \<img src="images/Greedy.png" alt="Greedy Search Visualization" width="85%">
-\</p>
+![Greedy](./images/Greedy.png)
 
 ### Uniform Cost Search (UCS)
-
-\<p align="center">
-&#x20; \<img src="images/UCS.png" alt="UCS Visualization" width="85%">
-\</p>
+![UCS](./images/UCS.png)
 
 ---
 
 ## Maze Environment
 
 ### Custom Maze
-
-\<p align="center">
-&#x20; \<img src="images/custom%20mase.png" alt="Custom Maze" width="85%">
-\</p>
+![Custom Maze](./images/custom%20mase.png)
 
 ### Available Levels
-
-\<p align="center">
-&#x20; \<img src="images/levels.png" alt="Maze Levels" width="85%">
-\</p>
+![Maze Levels](./images/levels.png)
 
 ---
 
 ## Algorithm Racing & Performance
 
 ### Algorithm Racing
-
-\<p align="center">
-&#x20; \<img src="images/rase.png" alt="Algorithm Racing" width="85%">
-\</p>
+![Algorithm Racing](./images/rase.png)
 
 ### Performance Dashboard
-
-\<p align="center">
-&#x20; \<img src="images/dashbord.png" alt="Performance Dashboard" width="85%">
-\</p>
+![Performance Dashboard](./images/dashbord.png)
 
 ---
 
@@ -110,6 +82,7 @@ VIDEO_ASSET_URL_HERE
 - Panda3D
 - Search Algorithms
 - 3D Visualization
+- Performance Benchmarking
 
 ---
 
@@ -121,6 +94,17 @@ MATRIX/
 ├── extras/
 ├── fire2/
 ├── images/
+│   ├── Astar.png
+│   ├── BFS.png
+│   ├── DFS.png
+│   ├── Greedy.png
+│   ├── UCS.png
+│   ├── custom mase.png
+│   ├── dashbord.png
+│   ├── levels.png
+│   ├── rase.png
+│   ├── start.png
+│   └── video.mp4
 ├── ui/
 ├── maze_search_panda3d.py
 ├── CHANGES.txt
