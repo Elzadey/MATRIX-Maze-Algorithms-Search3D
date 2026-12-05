@@ -16,13 +16,13 @@ https\://VIDEO_URL
 
 ---
 
-## 🖥️ Project Preview
+##  Project Preview
 
 
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 - **3D Maze Simulation:** Interactive maze environments powered by Panda3D.
 - **Search Algorithms:** Visual exploration using A\*, BFS, DFS, Greedy Best-First Search, and Uniform Cost Search.
@@ -37,7 +37,7 @@ https\://VIDEO_URL
 
 ---
 
-## 🧠 Search Algorithms
+##  Search Algorithms
 
 MATRIX provides an interactive environment for exploring and comparing different search strategies:
 
@@ -51,7 +51,7 @@ MATRIX provides an interactive environment for exploring and comparing different
 
 ---
 
-## 📊 Algorithm Comparison
+##  Algorithm Comparison
 
 The racing and benchmarking system allows users to observe algorithm behavior and compare their performance through visual metrics and dashboards.
 
@@ -59,7 +59,7 @@ The racing and benchmarking system allows users to observe algorithm behavior an
 
 ---
 
-## 🖼️ Screenshots
+##  Screenshots
 
 ### Search Algorithms
 
@@ -140,20 +140,9 @@ MATRIX/
 
 ---
 
-## 🚀 Project Goal
+##  Project Goal
 
 MATRIX aims to make search algorithms more understandable through interactive 3D visualization, real-time exploration, algorithm racing, and performance evaluation.
 
 Instead of simply executing algorithms, MATRIX provides an engaging environment where their behavior and differences can be observed and analyzed.
 
----
-
-## 👩‍💻 Author
-
-**Alshimaa El-Zade y**
-
-GitHub: [@Elzadey](https://github.com/Elzadey)
-
----
-
-\<p align="center">   \<b>MATRIX — Explore. Search. Race. Discover.\</b> \</p>
